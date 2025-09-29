@@ -6,6 +6,16 @@
 
 ---
 
+### 0. 前提条件 (必須ツール)
+
+この開発環境を構築する前に、お使いの PC に以下のツールがインストールされていることを確認してください。
+
+- **Git**: バージョン管理システム
+- **Node.js**: `v18` 以上推奨
+- **pnpm**: Node.js のパッケージマネージャ (`npm install -g pnpm` でインストール)
+- **Python**: `3.10` 以上推奨
+- **Docker** および **Docker Compose**: コンテナ実行環境
+
 ### 1. 最初の 1 名（代表者）が行う作業
 
 #### 1.1. GitHub リポジトリの準備
@@ -138,16 +148,12 @@ AIza...で始まる長い文字列が表示されます。こちらもコピー�
 #### 1.5. フロントエンド (Nuxt.js) の設定
 
 1.  Nuxt プロジェクトのファイルを作成します。
+
     ```bash
     pnpm dlx nuxi@latest init packages/frontend --install=false
     ```
+
     - `Initialize git repository?` と聞かれたら **No** を選択してください。
-2.  フロントエンドの依存関係をインストールします。
-    ```bash
-    cd packages/frontend
-    pnpm install
-    cd ../..
-    ```
 
 #### 1.6. データベース (Docker) の設定
 

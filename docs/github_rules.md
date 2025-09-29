@@ -72,3 +72,60 @@ docs: update architecture diagram
   - 原則として、**自分で作成した PR は自分でマージしません**。
   - レビュー担当者が承認 (Approve) した後、レビュー担当者がマージを実行します。
   - マージ後は、不要になったブランチを削除 (`Delete branch`) します。
+
+## 基本的な環境起動・停止コマンドまとめ
+
+以下に、どのディレクトリで実行するかも含めた、各サーバーの起動・停止コマンドをまとめました。
+
+### 実行場所:
+
+全てのコマンドは、プロジェクトのルートディレクトリ (ai-recipe-app) で実行します。
+
+### データベース (Docker) 🐘
+
+起動コマンド:
+
+```Bash
+docker-compose up -d
+```
+
+(-d はバックグラウンドで起動するオプションです)
+
+停止コマンド:
+
+```Bash
+docker-compose down
+```
+
+(コンテナを停止し、削除します。データは volumes で保持されます)
+
+### バックエンド (FastAPI) 🚀
+
+起動コマンド: (ターミナルを 1 つ開く)
+
+```Bash
+# 仮想環境を有効化
+source packages/backend/venv/bin/activate
+
+# FastAPI サーバーを起動
+python3 -m uvicorn packages.backend.main:app --reload
+
+# scriptにまとめた場合上記２つのコマンドを以下のひとつのコマンドで実行できる
+pnpm dev:backend
+```
+
+(ブラウザで http://127.0.0.1:8000 にアクセスして {"Hello": "Backend"} が表示されれば成功)
+
+停止コマンド:
+起動したターミナルで `Ctrl + C` を押します。
+
+### フロントエンド (Nuxt) 🌐
+
+起動コマンド: (別の新しいターミナルを開く)
+
+```Bash
+pnpm dev:frontend
+```
+
+停止コマンド:
+起動したターミナルで `Ctrl + C` を押します。
