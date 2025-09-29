@@ -14,6 +14,20 @@
 
 冷蔵庫にある食材を入力すると、AI がそれらを使ったレシピを提案してくれる Web アプリケーションです。ユーザーはアカウントを作成でき、気に入ったレシピを保存して後から見返すことができます。
 
+### 2.1 参考サイト
+
+#### 冷蔵庫の食材からレシピ提案してくれるサービス
+
+1. `Pecco`(https://pecco.app/)
+2. `冷蔵庫にあるものでレシピ提案プロンプト`(https://chapro.jp/prompt/1964)
+3. `Panasonic「冷蔵庫AIカメラの野菜使い切りサポート機能」`(https://panasonic.jp/reizo/app/live-pantry/vegetable-ai.html)
+
+#### 類似サービス
+
+1. `DELISH KITCHEN`(https://delishkitchen.tv/)
+2. `キッコーマン　今日の献立`(https://www.kikkoman.co.jp/homecook/calendar/this-week.html)
+3. `TANITA HEALTH LINK, INC.「タニタ社員 食堂レシピ」`(https://www.tanita-thl.co.jp/)
+
 ## 3. 使用技術スタック
 
 - **フロントエンド**: Nuxt.js (v3), TypeScript, TailwindCSS
