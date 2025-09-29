@@ -69,6 +69,27 @@
     packages:
       - "packages/*"
     ```
+3.  便利なスクリプトの追加
+    毎回 pnpm --filter frontend dev のような長いコマンドを打つのは少し面倒です。プロジェクトルートの package.json に、各サーバーを起動するためのショートカットコマンド（スクリプト）を定義すると、非常に便利になります。
+
+    **1.3** の pnpm init で生成されたルートの `package.json` に、"scripts"を以下のように追加・編集する。
+
+    ```script
+
+         {
+          "name": "ai-recipe-app",
+           "private": true,
+            "scripts": {
+           //ここからの２行が重要！
+            "dev:frontend": "pnpm --filter frontend dev",
+             "dev:backend": "cd packages/backend && source venv/bin/activate && python3 -m uvicorn main:app --reload"
+            },
+          "devDependencies": {
+         // ...
+       }
+        }
+
+    ```
 
 #### 1.4. バックエンド (FastAPI) の設定
 
@@ -232,32 +253,59 @@ cp .env.example .env
 
 ### 3. 全員での最終動作確認
 
-各自の PC で、以下の手順で全サーバーが起動することを確認します。
+## 基本的な環境起動・停止コマンドまとめ
 
-#### 3.1 データベースの起動 (ルートディレクトリで実行)
+以下に、どのディレクトリで実行するかも含めた、各サーバーの起動・停止コマンドをまとめました。
+
+### 実行場所:
+
+全てのコマンドは、プロジェクトのルートディレクトリ (ai-recipe-app) で実行します。
+
+### データベース (Docker) 🐘
+
+起動コマンド:
 
 ```Bash
 docker-compose up -d
 ```
 
-#### 3.2 バックエンドサーバーの起動 (新しいターミナルを開く)
+(-d はバックグラウンドで起動するオプションです)
+
+停止コマンド:
 
 ```Bash
-
-cd packages/backend
-source venv/bin/activate
-python3 -m uvicorn main:app --reload
+docker-compose down
 ```
 
-ブラウザで http://127.0.0.1:8000 を確認
+(コンテナを停止し、削除します。データは volumes で保持されます)
 
-#### 3.3 フロントエンドサーバーの起動 (さらに新しいターミナルを開く)
+### バックエンド (FastAPI) 🚀
+
+起動コマンド: (ターミナルを 1 つ開く)
 
 ```Bash
+# 仮想環境を有効化
+source packages/backend/venv/bin/activate
 
-# ルートディレクトリで実行
+# FastAPI サーバーを起動
+python3 -m uvicorn packages.backend.main:app --reload
 
-pnpm --filter frontend dev
+# scriptにまとめた場合上記２つのコマンドを以下のひとつのコマンドで実行できる
+pnpm dev:backend
 ```
 
-ブラウザで http://localhost:3000 を確認
+(ブラウザで http://127.0.0.1:8000 にアクセスして {"Hello": "Backend"} が表示されれば成功)
+
+停止コマンド:
+起動したターミナルで `Ctrl + C` を押します。
+
+### フロントエンド (Nuxt) 🌐
+
+起動コマンド: (別の新しいターミナルを開く)
+
+```Bash
+pnpm dev:frontend
+```
+
+停止コマンド:
+起動したターミナルで `Ctrl + C` を押します。
