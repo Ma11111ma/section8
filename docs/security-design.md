@@ -27,4 +27,12 @@
 
 ### 5. API キーの管理
 
-- **対策**: OpenAI API キーなどの秘密情報は、コードに直接書き込まず、環境変数 (`.env`ファイル) を使用して管理します。`.env`ファイルは`.gitignore`に登録し、リポジトリにコミットしないように徹底します。
+- **対策**: OpenAI API キーなどの秘密情報は、コードに直接書き込まず、環境変数 (`.env.expample`ファイル) を使用して管理します。`.env.expample`ファイルは`.gitignore`に登録し、リポジトリにコミットしないように徹底します。
+
+- **`.env.expample`ファイルの雛形**
+
+```bash
+DATABASE_URL="postgresql://user:password@localhost:5432/recipe_app"
+OPENAI_API_KEY="各自で設定したAPIキー"
+GEMINI_API_KEY="各自で設定したAPIキー"
+```
