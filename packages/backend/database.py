@@ -11,8 +11,16 @@ load_dotenv()
 
 SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL")
 
-engine = create_engine(SQLALCHEMY_DATABASE_URL)
 
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-
+# Base は先に宣言しておく
 Base = declarative_base()
+
+# engine/session は関数経由で作成するようにする
+def get_engine():
+    if not SQLALCHEMY_DATABASE_URL:
+        raise ValueError("DATABASE_URL is not set")
+    return create_engine(SQLALCHEMY_DATABASE_URL)
+
+def get_session():
+    engine = get_engine()
+    return sessionmaker(autocommit=False, autoflush=False, bind=engine)()
