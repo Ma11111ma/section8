@@ -13,6 +13,9 @@ async function generate() {
       .split("\n")
       .map((s) => s.trim())
       .filter(Boolean);
+      
+    // 確認用の人工遅延（1.5秒）
+    await new Promise((resolve) => setTimeout(resolve, 1500));
 
     const res = await $fetch("/generate-recipe", {
       baseURL: "http://127.0.0.1:8000", // FastAPI 側
@@ -84,11 +87,14 @@ async function generate() {
       </section>
 
       <!-- 結果表示 -->
-      <section v-if="result" class="bg-white border rounded p-4">
-        <h2 class="font-semibold mb-2">生成結果</h2>
-        <pre class="whitespace-pre-wrap text-sm overflow-x-auto">{{
-          JSON.stringify(result, null, 2)
-        }}</pre>
+      <section v-if="result" class="space-y-4">
+        <h2 class="font-semibold">生成結果</h2>
+
+        <!-- コンポーネントで見やすく表示 -->
+        <RecipeDisplay v-if="result?.recipe" :recipe="result.recipe" />
+
+        <!-- デバッグ用（必要なら残す） -->
+        <!-- <pre class="whitespace-pre-wrap text-sm overflow-x-auto">{{ result }}</pre> -->
       </section>
     </div>
   </main>
