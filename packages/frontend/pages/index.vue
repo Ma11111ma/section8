@@ -1,3 +1,4 @@
+
 <script setup lang="ts">
 const ingredientsText = useState<string>('ingredientsText', () => '')
 const loading = ref(false)
