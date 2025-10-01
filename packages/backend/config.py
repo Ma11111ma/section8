@@ -1,16 +1,19 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
-    database_url: str
-    secret_key: str
-    jwt_algorithm: str
-    access_token_expire_minutes: int
+    # .env を読み込む設定。未知のキーは無視
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    class Config:
-        env_file = ".env"
-        extra = 'ignore'
+    APP_ENV: str = "local"
+    AI_PROVIDER: str = "mock"
+
+    OPENAI_API_KEY: str | None = None
+    OPENAI_MODEL: str = "gpt-4.1-mini"
+
+    GEMINI_API_KEY: str | None = None
+    GEMINI_MODEL: str = "gemini-1.5-flash"
+
+    JWT_SECRET: str = "change_me"
+    DATABASE_URL: str = "postgresql+psycopg2://app:app@localhost:5432/app"
 
 settings = Settings()
-
-print("✅ DEBUG: config.py loaded successfully.")
-print(f"✅ DEBUG: Loaded SECRET_KEY starting with: {settings.secret_key[:4]}...")
