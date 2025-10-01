@@ -13,23 +13,15 @@ SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL")
 if not SQLALCHEMY_DATABASE_URL:
     raise ValueError("DATABASE_URL is not set")
 
-# Base は先に宣言しておく
+# 1回だけ engine を作成
+engine = create_engine(SQLALCHEMY_DATABASE_URL)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
-# engine/session は関数経由で作成するようにする
-def get_engine():
-    if not SQLALCHEMY_DATABASE_URL:
-        raise ValueError("DATABASE_URL is not set")
-    return create_engine(SQLALCHEMY_DATABASE_URL)
-
+# DBセッションを返す関数
 def get_session():
-    print("➡️ DEBUG: get_session called. Attempting to create DB session.")
-    engine = get_engine()
-    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
     db = SessionLocal()
-    print("デバッグ：DBsessionの作成に成功しました")
     try:
         yield db
     finally:
-        print("⬅️ DEBUG: Closing DB session.")
         db.close()
