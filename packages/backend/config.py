@@ -13,7 +13,11 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: str | None = None
     GEMINI_MODEL: str = "gemini-1.5-flash"
 
+    # --- ログイン機能で必要な設定 ---
     JWT_SECRET: str = "change_me"
+    SECRET_KEY: str
     DATABASE_URL: str = "postgresql+psycopg2://app:app@localhost:5432/app"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int
+    JWT_ALGORITHM: str
 
 settings = Settings()

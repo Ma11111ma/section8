@@ -53,11 +53,26 @@ import { ref } from "vue";
 const email = ref("");
 const password = ref("");
 
-// フォームが送信されたときの処理（API連携は後のタスクで実装）
-const handleSubmit = () => {
-  console.log("登録ボタンが押されました");
+// フォームが送信されたときの処理（API連携）
+const handleSubmit = async () => {
+  console.log("登録API呼び出し");
   console.log("Email:", email.value);
   console.log("Password:", password.value);
-  // ここにAPIを呼び出すロジックを後で追加します
+  try {
+    const response = await $fetch("http://localhost:8000/users/register", {
+      method: "POST",
+      body: {
+        email: email.value,
+        password: password.value,
+      },
+    });
+    console.log("登録成功！:", response);
+    alert("ユーザー登録が成功しました！");
+  } catch (error) {
+    console.error("登録失敗：", error);
+    alert(
+      "ユーザー登録に失敗しました。メールアドレスが既に使用されている可能性があります。"
+    );
+  }
 };
 </script>

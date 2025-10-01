@@ -10,6 +10,8 @@ class RecipeBase(BaseModel):
     ingredients: str
     instructions: str
 
+    model_config = {"from_attributes": True}
+
 class RecipeCreate(RecipeBase):
     pass
 
@@ -24,6 +26,8 @@ class Recipe(RecipeBase):
 # --- User Schemas ---
 class UserBase(BaseModel):
     email: EmailStr
+
+    model_config = {"from_attributes": True}
 
 class UserCreate(UserBase):
     password: str

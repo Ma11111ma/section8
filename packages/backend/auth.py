@@ -20,12 +20,13 @@ def create_access_token(data: dict):
     """JWTアクセストークンを生成する"""
     to_encode = data.copy()
     # トークンの有効期限を設定
-    expire =datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)
+    print(settings)
+    expire =datetime.now(timezone.utc) + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
     to_encode.update({"exp":expire})
     # JWTをエンコード
     encoded_jwt =jwt.encode(
         to_encode,
-        settings.secret_key,
-        algorithm=settings.jwt_algorithm
+        settings.SECRET_KEY,
+        algorithm=settings.JWT_ALGORITHM
     )
     return encoded_jwt
