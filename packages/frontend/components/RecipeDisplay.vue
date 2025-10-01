@@ -1,0 +1,73 @@
+<script setup lang="ts">
+type Ingredient = {
+  name: string
+  amount?: number | string
+  unit?: string
+}
+
+type Nutrition = {
+  calories?: number
+  protein_g?: number
+  fat_g?: number
+  carbs_g?: number
+}
+
+type Recipe = {
+  title: string
+  ingredients: Ingredient[]
+  steps: string[]
+  time_minutes?: number
+  difficulty?: string
+  nutrition?: Nutrition
+}
+
+const props = defineProps<{
+  recipe: Recipe
+}>()
+</script>
+
+<template>
+  <article class="bg-white border rounded-2xl p-6 shadow-sm space-y-6">
+    <!-- タイトル -->
+    <header>
+      <h2 class="text-2xl font-bold">{{ props.recipe.title }}</h2>
+      <p v-if="props.recipe.time_minutes || props.recipe.difficulty" class="text-sm text-gray-500 mt-1">
+        <span v-if="props.recipe.time_minutes">所要時間: {{ props.recipe.time_minutes }}分</span>
+        <span v-if="props.recipe.time_minutes && props.recipe.difficulty"> / </span>
+        <span v-if="props.recipe.difficulty">難易度: {{ props.recipe.difficulty }}</span>
+      </p>
+    </header>
+
+    <!-- 材料 -->
+    <section>
+      <h3 class="text-lg font-semibold mb-2">材料</h3>
+      <ul class="list-disc list-inside space-y-1">
+        <li v-for="(ing, i) in props.recipe.ingredients" :key="i">
+          {{ ing.name }}
+          <template v-if="ing.amount !== undefined || ing.unit">
+            ：{{ ing.amount ?? '' }}{{ ing.unit ?? '' }}
+          </template>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 作り方 -->
+    <section>
+      <h3 class="text-lg font-semibold mb-2">作り方</h3>
+      <ol class="list-decimal list-inside space-y-1">
+        <li v-for="(step, i) in props.recipe.steps" :key="i">{{ step }}</li>
+      </ol>
+    </section>
+
+    <!-- 栄養情報（あれば） -->
+    <section v-if="props.recipe.nutrition" class="text-sm text-gray-700">
+      <h3 class="text-lg font-semibold mb-2">栄養情報（1人分目安）</h3>
+      <ul class="grid grid-cols-2 gap-x-6 gap-y-1">
+        <li v-if="props.recipe.nutrition?.calories">カロリー: {{ props.recipe.nutrition?.calories }} kcal</li>
+        <li v-if="props.recipe.nutrition?.protein_g">たんぱく質: {{ props.recipe.nutrition?.protein_g }} g</li>
+        <li v-if="props.recipe.nutrition?.fat_g">脂質: {{ props.recipe.nutrition?.fat_g }} g</li>
+        <li v-if="props.recipe.nutrition?.carbs_g">炭水化物: {{ props.recipe.nutrition?.carbs_g }} g</li>
+      </ul>
+    </section>
+  </article>
+</template>
