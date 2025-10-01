@@ -1,24 +1,84 @@
-<template>
-  <div
-    class="min-h-screen bg-gray-100 flex flex-col items-center justify-center"
-  >
-    <h1 class="text-4xl font-bold mb-4">AIレシピ提案アプリへようこそ！</h1>
-    <p class="text-lg text-gray-600">まずはユーザー登録をお願いします。</p>
-    <NuxtLink
-      to="/register"
-      class="mt-8 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
-    >
-      新規登録ページへ
-    </NuxtLink>
-    <NuxtLink
-      to="/login"
-      class="mt-4 text-sm text-gray-600 hover:text-gray-800"
-    >
-      すでにアカウントをお持ちの場合はこちら
-    </NuxtLink>
-  </div>
-</template>
-
 <script setup lang="ts">
-// トップページには特にロジックは不要なため、script部分は空
+const ingredientsText = useState<string>('ingredientsText', () => '')
+const loading = ref(false)
+const result = ref<any | null>(null)
+const errorMsg = ref<string | null>(null)
+
+async function generate() {
+  errorMsg.value = null
+  result.value = null
+  loading.value = true
+  try {
+    const ingredients = ingredientsText.value
+      .split('\n')
+      .map(s => s.trim())
+      .filter(Boolean)
+
+    const res = await $fetch('/generate-recipe', {
+      baseURL: 'http://127.0.0.1:8000', // FastAPI 側
+      method: 'POST',
+      body: { ingredients, constraints: {} },
+    })
+    result.value = res
+  } catch (e: any) {
+    // サーバのdetailがあれば優先
+    errorMsg.value = e?.data?.detail ?? e?.message ?? 'エラーが発生しました'
+  } finally {
+    loading.value = false
+  }
+}
 </script>
+
+<template>
+  <main class="min-h-screen bg-gray-50">
+    <div class="max-w-2xl mx-auto p-6 space-y-8">
+      <!-- ヘッダー -->
+      <header class="space-y-2">
+        <h1 class="text-3xl font-bold">AIレシピ提案アプリへようこそ！</h1>
+        <p class="text-gray-600">まずは食材を入れてレシピを作ってみましょう。</p>
+      </header>
+
+      <!-- 認証ナビ -->
+      <nav class="space-x-4">
+        <NuxtLink to="/register" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+          新規登録
+        </NuxtLink>
+        <NuxtLink to="/login" class="text-blue-700 hover:underline">
+          ログインはこちら
+        </NuxtLink>
+      </nav>
+
+      <!-- 入力フォーム -->
+      <section class="space-y-3">
+        <label class="block text-sm font-medium text-gray-700">
+          食材（1行につき1つ）：<span class="text-gray-400">例: 卵↵ トマト↵ ツナ缶</span>
+        </label>
+
+        <textarea
+          v-model="ingredientsText"
+          rows="6"
+          placeholder="卵
+トマト
+ツナ缶"
+          class="w-full border rounded p-3 focus:outline-none focus:ring-2 focus:ring-black"
+        />
+
+        <button
+          :disabled="loading || !ingredientsText.trim()"
+          @click="generate"
+          class="px-4 py-2 rounded bg-black text-white disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {{ loading ? '生成中…' : 'レシピを生成' }}
+        </button>
+
+        <p v-if="errorMsg" class="text-red-600">{{ errorMsg }}</p>
+      </section>
+
+      <!-- 結果表示 -->
+      <section v-if="result" class="bg-white border rounded p-4">
+        <h2 class="font-semibold mb-2">生成結果</h2>
+        <pre class="whitespace-pre-wrap text-sm overflow-x-auto">{{ JSON.stringify(result, null, 2) }}</pre>
+      </section>
+    </div>
+  </main>
+</template>
