@@ -19,6 +19,4 @@
   </div>
 </template>
 
-<script setup lang="ts">
-// トップページには特にロジックは不要なため、script部分は空
-</script>
+<script setup lang="ts"></script>
