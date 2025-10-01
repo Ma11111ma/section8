@@ -22,5 +22,13 @@ def get_engine():
     return create_engine(SQLALCHEMY_DATABASE_URL)
 
 def get_session():
+    print("➡️ DEBUG: get_session called. Attempting to create DB session.")
     engine = get_engine()
-    return sessionmaker(autocommit=False, autoflush=False, bind=engine)()
+    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+    db = SessionLocal()
+    print("デバッグ：DBsessionの作成に成功しました")
+    try:
+        yield db
+    finally:
+        print("⬅️ DEBUG: Closing DB session.")
+        db.close()

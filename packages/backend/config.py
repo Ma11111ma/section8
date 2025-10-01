@@ -1,0 +1,16 @@
+from pydantic_settings import BaseSettings
+
+class Settings(BaseSettings):
+    database_url: str
+    secret_key: str
+    jwt_algorithm: str
+    access_token_expire_minutes: int
+
+    class Config:
+        env_file = ".env"
+        extra = 'ignore'
+
+settings = Settings()
+
+print("✅ DEBUG: config.py loaded successfully.")
+print(f"✅ DEBUG: Loaded SECRET_KEY starting with: {settings.secret_key[:4]}...")
