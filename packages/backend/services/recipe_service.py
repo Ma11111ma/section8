@@ -1,6 +1,11 @@
 # packages/backend/services/recipe_service.py
 from __future__ import annotations
 
+import openai
+from config import settings
+
+
+
 import json
 from dataclasses import dataclass
 from typing import Literal, Optional
@@ -31,18 +36,44 @@ class AIRecipe(BaseModel):
 
 # ---- prompt ----
 def build_prompt(ingredients: list[str], constraints: dict | None) -> str:
-    return (
-        "You are a professional chef and nutritionist.\n"
-        "Return ONLY valid JSON with fields:\n"
-        "title (string),\n"
-        "ingredients (array of {name, amount, unit}),\n"
-        "steps (array of strings),\n"
-        "time_minutes (integer),\n"
-        "difficulty (one of: easy, medium, hard),\n"
-        "nutrition ({calories, protein_g, fat_g, carbs_g}).\n"
-        f"Available ingredients: {ingredients}.\n"
-        f"Constraints: {constraints or {}}.\n"
-    )
+    ingredients_text = ", ".join(ingredients)
+    constraints_text = str(constraints) if constraints else "特にありません"
+
+    return f"""
+
+  あなたはプロの料理家であり、栄養士でもあります。以下の食材と制約条件を使って、家庭で簡単に作れるオリジナルレシピを1つ提案してください。
+
+# ルール
+- 回答は必ず日本語で、指定されたJSON形式に厳密に従ってください。
+- レシピ名は創造的で魅力的なものにしてください。
+- 手順は具体的で分かりやすく記述してください。
+
+# 使用する食材
+{ingredients_text}
+
+# その他の制約
+{constraints_text}
+
+# 出力形式 (ONLY valid JSON)
+{{
+  "title": "レシピ名 (文字列)",
+  "ingredients": [
+    {{ "name": "食材名 (文字列)", "amount": 数量 (数値), "unit": "単位 (文字列)" }}
+  ],
+  "steps": [
+    "手順1 (文字列)",
+    "手順2 (文字列)"
+  ],
+  "time_minutes": 調理時間（整数）,
+  "difficulty": "難易度 (easy, medium, hardのいずれか)",
+  "nutrition": {{
+    "calories": カロリー（整数）,
+    "protein_g": タンパク質グラム（数値）,
+    "fat_g": 脂質グラム（数値）,
+    "carbs_g": 炭水化物グラム（数値）
+  }}
+}}
+"""
 
 # ---- implementation ----
 Provider = Literal["openai", "gemini", "mock"]
@@ -90,13 +121,15 @@ class RecipeGenerator:
             raise RuntimeError("OPENAI_API_KEY is not set")
         client = OpenAI(api_key=settings.OPENAI_API_KEY)
         prompt = build_prompt(ingredients, constraints)
-        resp = client.responses.create(
+        resp = client.chat.completions.create(
             model=settings.OPENAI_MODEL,
-            input=[{"role": "user", "content": prompt}],
+            messages=[{"role": "user", "content": prompt}],
             response_format={"type": "json_object"},
             temperature=0.3,
         )
-        text = getattr(resp, "output_text", None) or str(resp)
+        text = resp.choices[0].message.content
+        if not text:
+            raise ValueError("AI response is empty")
         return json.loads(text)
 
     def _with_gemini(self, ingredients: list[str], constraints: dict | None) -> dict:
