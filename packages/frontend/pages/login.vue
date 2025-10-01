@@ -48,30 +48,45 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
+import { useAuthStore } from "~/stores/auth";
 
 // フォームの入力値を保持するためのリアクティブな変数
 const email = ref("");
 const password = ref("");
+const authStore = useAuthStore();
+const router = useRouter();
 
 // フォームが送信されたときの処理（API連携は後のタスクで実装）
 const handleSubmit = async () => {
   console.log("ログインボタンAPI呼び出し");
-  console.log("Email:", email.value);
-  console.log("Password:", password.value);
+
   try {
-    const response = await $fetch("http://localhost:8000/users/login", {
-      method: "POST",
-      // x-www-form-urlencoded形式で送信するために`body`をURLSearchParamsでラップ
-      body: new URLSearchParams({
-        username: email.value,
-        password: password.value,
-      }),
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-    });
+    const response = await $fetch<{ access_token: string }>(
+      "http://localhost:8000/users/login",
+      {
+        method: "POST",
+        // x-www-form-urlencoded形式で送信するために`body`をURLSearchParamsでラップ
+        body: new URLSearchParams({
+          username: email.value,
+          password: password.value,
+        }),
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+      }
+    );
+
+    // --- ↓ 正しい位置にデバッグログを追加しました ---
+    console.log("APIからの生のレスポンス:", response);
+    // ------------------------------------
+
+    //pinia Storeにトークンを保存
+    authStore.setToken(response.access_token);
+
     console.log("ログイン成功！");
     alert("ログインに成功しました！");
+    //トップページにリダイレクト
+    await router.push("/");
   } catch (error) {
     console.error("ログイン失敗：", error);
     alert(

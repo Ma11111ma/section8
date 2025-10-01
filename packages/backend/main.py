@@ -3,6 +3,9 @@ from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
+#CORS用のミドルウェア
+from fastapi.middleware.cors import CORSMiddleware
+
 # アプリ内モジュール
 import crud
 import auth
@@ -11,6 +14,19 @@ from database import get_session
 
 # ==== FastAPI アプリ作成 ====
 app = FastAPI()
+
+# --- ↓ CORSミドルウェアの設定を追加 ---
+origins = [
+    "http://localhost:3000",  # フロントエンドのURL
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # ==== レシピ生成ルーターを登録（ここを追加）====
 # /generate-recipe を直下に生やす場合
