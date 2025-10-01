@@ -10,6 +10,12 @@
     >
       新規登録ページへ
     </NuxtLink>
+    <NuxtLink
+      to="/login"
+      class="mt-4 text-sm text-gray-600 hover:text-gray-800"
+    >
+      すでにアカウントをお持ちの場合はこちら
+    </NuxtLink>
   </div>
 </template>
 
