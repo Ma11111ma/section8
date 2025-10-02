@@ -11,6 +11,7 @@ import crud
 import auth
 import schemas
 from database import get_session
+from dependencies import get_current_user
 
 # ==== FastAPI アプリ作成 ====
 app = FastAPI()
@@ -76,3 +77,11 @@ def login_for_access_token(
 
     # 4. トークン返却
     return {"access_token": access_token, "token_type": "bearer"}
+
+@app.get("/users/me", response_model=schemas.User)
+async def read_users_me(current_user: schemas.User = Depends(get_current_user)):
+    """
+    ログイン中のユーザー情報を取得する。
+    このエンドポイントは認証が必要です。
+    """
+    return current_user
