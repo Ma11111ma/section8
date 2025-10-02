@@ -24,20 +24,49 @@ type Recipe = {
 const props = defineProps<{
   recipe: Recipe
 }>()
+
+// 親に「保存して」と伝えるイベント
+const emit = defineEmits<{
+  (e: 'save', recipe: Recipe): void
+}>()
+
+// 保存中のボタン状態管理（ローディング表示用）
+const isSaving = ref(false)
+
+async function onSave() {
+  try {
+    isSaving.value = true
+    // いまは親へ通知するだけ（後続タスクでAPI呼び出しに差し替え）
+    emit('save', props.recipe)
+  } finally {
+    isSaving.value = false
+  }
+}
+
 </script>
 
 <template>
   <article class="bg-white border rounded-2xl p-6 shadow-sm space-y-6">
     <!-- タイトル -->
-    <header>
-      <h2 class="text-2xl font-bold">{{ props.recipe.title }}</h2>
-      <p v-if="props.recipe.time_minutes || props.recipe.difficulty" class="text-sm text-gray-500 mt-1">
+    <header class="flex items-center justify-between">
+      <div>
+       <h2 class="text-2xl font-bold">{{ props.recipe.title }}</h2>
+       <p v-if="props.recipe.time_minutes || props.recipe.difficulty" class="text-sm text-gray-500 mt-1">
         <span v-if="props.recipe.time_minutes">所要時間: {{ props.recipe.time_minutes }}分</span>
         <span v-if="props.recipe.time_minutes && props.recipe.difficulty"> / </span>
         <span v-if="props.recipe.difficulty">難易度: {{ props.recipe.difficulty }}</span>
-      </p>
-    </header>
+       </p>
+      </div>
 
+      <button
+        class="px-3 py-2 rounded bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+        :disabled="isSaving"
+        @click="onSave"
+        aria-label="このレシピを保存する"
+      >
+        {{ isSaving ? '保存中…' : 'このレシピを保存する' }}
+      </button>
+    </header>
     <!-- 材料 -->
     <section>
       <h3 class="text-lg font-semibold mb-2">材料</h3>

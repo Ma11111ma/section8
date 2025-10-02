@@ -37,7 +37,7 @@ async function generate() {
     // デモ用の人工遅延（任意）
     await new Promise(resolve => setTimeout(resolve, 1500))
 
-    const res = await $fetch<GenerateResponse>('/generate-recipe', {
+    const res = await $fetch<GenerateResponse>('/recipes/generate', {
       baseURL: config.public.apiBase ?? 'http://127.0.0.1:8000',
       method: 'POST',
       body: { ingredients, constraints: {} },
@@ -49,6 +49,12 @@ async function generate() {
   } finally {
     isLoading.value = false
   }
+}
+
+
+function handleSave(r: Recipe) {
+  console.log('保存リクエスト:', r.title);
+  // TODO: 後続タスクでログイン確認 → 保存API呼び出しに差し替え
 }
 
 /* プレースホルダ（複数行）を見やすく保持 */
@@ -106,7 +112,7 @@ const placeholder = `卵
       <section v-if="recipe" class="space-y-4">
         <h2 class="font-semibold">生成結果</h2>
         <!-- components/RecipeDisplay.vue を自動インポート -->
-        <RecipeDisplay :recipe="recipe" />
+        <RecipeDisplay :recipe="recipe" @save="handleSave" />
         <!-- デバッグ用
         <pre class="whitespace-pre-wrap text-sm overflow-x-auto">{{ recipe }}</pre>
         -->
