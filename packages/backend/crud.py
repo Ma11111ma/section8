@@ -3,6 +3,7 @@
 from sqlalchemy.orm import Session
 import models
 import schemas
+import json
 
 # === User CRUD  ===
 def get_user_by_email(db: Session, email: str):
@@ -24,11 +25,15 @@ def get_user_recipes(db: Session, user_id:int):
     return db.query(models.Recipe).filter(models.Recipe.user_id== user_id).all()
 
 def create_user_recipes(db: Session, recipe: schemas.RecipeCreate, user_id:int):
-    
+    # Pydanticモデルのリストを辞書のリストに変換
+    ingredients_dict_list = [ing.model_dump() for ing in recipe.ingredients]
+    # 辞書のリストをJSON文字列に変換
+    ingredients_json = json.dumps(ingredients_dict_list, ensure_ascii=False)
+
     # レシピをDBに保存
     db_recipe = models.Recipe(
         title=recipe.title,
-        ingredients=recipe.ingredients,
+        ingredients=ingredients_dict_list,
         instructions=recipe.instructions,
         user_id=user_id
     )

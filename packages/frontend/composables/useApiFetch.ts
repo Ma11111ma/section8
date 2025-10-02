@@ -13,8 +13,17 @@ export const useApiFetch = <T>(request: string, options: FetchOptions = {}) => {
     },
   };
 
+  console.log(`[useApiFetch] Requesting: ${request}`);
+  console.log(`[useApiFetch] Is logged in? -> ${authStore.isLoggedIn}`);
+
   // ログインしている場合、Authorizationヘッダーを追加
   if (authStore.isLoggedIn) {
+    console.log(
+      `[useApiFetch] Attaching token: Bearer ${authStore.token?.substring(
+        0,
+        15
+      )}...`
+    );
     customOptions.headers = {
       ...customOptions.headers,
       Authorization: `Bearer ${authStore.token}`,
