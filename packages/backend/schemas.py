@@ -6,9 +6,15 @@ from datetime import datetime
 from typing import List
 
 # --- Recipe Schemas ---
+class Ingredient(BaseModel):
+    name: str
+    amount: str
+    unit: str
+
+# --- Recipe Schemas ---
 class RecipeBase(BaseModel):
     title: str
-    ingredients: List[str]
+    ingredients: List[Ingredient]
     instructions: str
 
 class RecipeCreate(RecipeBase):

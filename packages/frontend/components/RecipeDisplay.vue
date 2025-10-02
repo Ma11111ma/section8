@@ -1,48 +1,27 @@
 <script setup lang="ts">
-type Ingredient = {
-  name: string
-  amount?: number | string
-  unit?: string
-}
-
-type Nutrition = {
-  calories?: number
-  protein_g?: number
-  fat_g?: number
-  carbs_g?: number
-}
-
-type Recipe = {
-  title: string
-  ingredients: Ingredient[]
-  steps: string[]
-  time_minutes?: number
-  difficulty?: string
-  nutrition?: Nutrition
-}
+import type { Recipe } from "~/types/recipe";
 
 const props = defineProps<{
-  recipe: Recipe
-}>()
+  recipe: Recipe;
+}>();
 
 // 親に「保存して」と伝えるイベント
 const emit = defineEmits<{
-  (e: 'save', recipe: Recipe): void
-}>()
+  (e: "save", recipe: Recipe): void;
+}>();
 
 // 保存中のボタン状態管理（ローディング表示用）
-const isSaving = ref(false)
+const isSaving = ref(false);
 
 async function onSave() {
   try {
-    isSaving.value = true
+    isSaving.value = true;
     // いまは親へ通知するだけ（後続タスクでAPI呼び出しに差し替え）
-    emit('save', props.recipe)
+    emit("save", props.recipe);
   } finally {
-    isSaving.value = false
+    isSaving.value = false;
   }
 }
-
 </script>
 
 <template>
@@ -50,12 +29,21 @@ async function onSave() {
     <!-- タイトル -->
     <header class="flex items-center justify-between">
       <div>
-       <h2 class="text-2xl font-bold">{{ props.recipe.title }}</h2>
-       <p v-if="props.recipe.time_minutes || props.recipe.difficulty" class="text-sm text-gray-500 mt-1">
-        <span v-if="props.recipe.time_minutes">所要時間: {{ props.recipe.time_minutes }}分</span>
-        <span v-if="props.recipe.time_minutes && props.recipe.difficulty"> / </span>
-        <span v-if="props.recipe.difficulty">難易度: {{ props.recipe.difficulty }}</span>
-       </p>
+        <h2 class="text-2xl font-bold">{{ props.recipe.title }}</h2>
+        <p
+          v-if="props.recipe.time_minutes || props.recipe.difficulty"
+          class="text-sm text-gray-500 mt-1"
+        >
+          <span v-if="props.recipe.time_minutes"
+            >所要時間: {{ props.recipe.time_minutes }}分</span
+          >
+          <span v-if="props.recipe.time_minutes && props.recipe.difficulty">
+            /
+          </span>
+          <span v-if="props.recipe.difficulty"
+            >難易度: {{ props.recipe.difficulty }}</span
+          >
+        </p>
       </div>
 
       <button
@@ -64,7 +52,7 @@ async function onSave() {
         @click="onSave"
         aria-label="このレシピを保存する"
       >
-        {{ isSaving ? '保存中…' : 'このレシピを保存する' }}
+        {{ isSaving ? "保存中…" : "このレシピを保存する" }}
       </button>
     </header>
     <!-- 材料 -->
@@ -74,7 +62,7 @@ async function onSave() {
         <li v-for="(ing, i) in props.recipe.ingredients" :key="i">
           {{ ing.name }}
           <template v-if="ing.amount !== undefined || ing.unit">
-            ：{{ ing.amount ?? '' }}{{ ing.unit ?? '' }}
+            ：{{ ing.amount ?? "" }}{{ ing.unit ?? "" }}
           </template>
         </li>
       </ul>
@@ -92,10 +80,18 @@ async function onSave() {
     <section v-if="props.recipe.nutrition" class="text-sm text-gray-700">
       <h3 class="text-lg font-semibold mb-2">栄養情報（1人分目安）</h3>
       <ul class="grid grid-cols-2 gap-x-6 gap-y-1">
-        <li v-if="props.recipe.nutrition?.calories">カロリー: {{ props.recipe.nutrition?.calories }} kcal</li>
-        <li v-if="props.recipe.nutrition?.protein_g">たんぱく質: {{ props.recipe.nutrition?.protein_g }} g</li>
-        <li v-if="props.recipe.nutrition?.fat_g">脂質: {{ props.recipe.nutrition?.fat_g }} g</li>
-        <li v-if="props.recipe.nutrition?.carbs_g">炭水化物: {{ props.recipe.nutrition?.carbs_g }} g</li>
+        <li v-if="props.recipe.nutrition?.calories">
+          カロリー: {{ props.recipe.nutrition?.calories }} kcal
+        </li>
+        <li v-if="props.recipe.nutrition?.protein_g">
+          たんぱく質: {{ props.recipe.nutrition?.protein_g }} g
+        </li>
+        <li v-if="props.recipe.nutrition?.fat_g">
+          脂質: {{ props.recipe.nutrition?.fat_g }} g
+        </li>
+        <li v-if="props.recipe.nutrition?.carbs_g">
+          炭水化物: {{ props.recipe.nutrition?.carbs_g }} g
+        </li>
       </ul>
     </section>
   </article>
