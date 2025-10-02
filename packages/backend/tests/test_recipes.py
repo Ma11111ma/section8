@@ -17,18 +17,31 @@ def test_create_recipe_success(client: TestClient):
     """認証済みユーザーがレシピを作成できること"""
     response = client.post(
         "/recipes/",
-        json={"title": "テストレシピ", "ingredients": "テスト材料", "instructions": "テスト手順"},
+        json={
+            "title": "テストレシピ", 
+            "ingredients": ["テスト材料1", "テスト材料2"], # --- ← 文字列からリストに変更 ---
+            "instructions": "テスト手順"
+        },
     )
     assert response.status_code == 201
     data = response.json()
     assert data["title"] == "テストレシピ"
-    assert data["user_id"] == 1 # モックユーザーのIDと一致
-
+    # ingredientsがJSON文字列として保存されていることを確認
+    import json
+    assert data["ingredients"] == ["テスト材料1", "テスト材料2"]
+    assert data["user_id"] == 1
 
 def test_get_recipes_success(client: TestClient):
     """認証済みユーザーが自分のレシピ一覧を取得できること"""
     # レシピを作成
-    client.post("/recipes/", json={"title": "テストレシピ", "ingredients": "...", "instructions": "..."})
+    client.post(
+        "/recipes/", 
+        json={
+            "title": "テストレシピ", 
+            "ingredients": ["テスト材料1", "テスト材料2"], # --- ← こちらもリストに変更 ---
+            "instructions": "テスト手順"
+        }
+    )
 
     # レシピ一覧を取得
     response = client.get("/recipes/")
