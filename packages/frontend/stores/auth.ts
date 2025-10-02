@@ -1,11 +1,17 @@
 import { defineStore } from "pinia";
-import { ref, watch } from "vue";
+import { ref, computed, watch } from "vue";
 
 export const useAuthStore = defineStore("auth", () => {
   // 1. 初期値としてlocalStorageからトークンを読み込む
-  const token = ref<string | null>(
-    typeof window !== "undefined" ? localStorage.getItem("auth_token") : null
-  );
+  const token = ref<string | null>(null);
+  // `onNuxtReady`は、クライアント側でアプリの準備が完全に整った後に一度だけ実行される
+  onNuxtReady(() => {
+    // クライアント側でのみlocalStorageからトークンを復元する
+    const storedToken = localStorage.getItem("auth_token");
+    if (storedToken) {
+      token.value = storedToken;
+    }
+  });
 
   // 2. tokenの値が変更されたら、自動的にlocalStorageに保存する
   watch(
