@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 # アプリ内モジュール
 import crud
-import auth
+import auth_logic as auth
 import schemas
 from database import get_session
 from dependencies import get_current_user
@@ -17,8 +17,7 @@ from dependencies import get_current_user
 # ==== FastAPI アプリ作成 ====
 app = FastAPI()
 
-# レシピルーター
-app.include_router(recipes.router)
+
 
 # --- ↓ CORSミドルウェアの設定を追加 ---
 origins = [
@@ -33,12 +32,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ==== レシピ生成ルーターを登録（ここを追加）====
-# /generate-recipe を直下に生やす場合
-from routers.recipes import router as recipes_router
-app.include_router(recipes_router)
-# もし /recipes 配下にまとめたい場合は↓に変える
-# app.include_router(recipes_router, prefix="/recipes")
+# レシピルーター
+app.include_router(recipes.router)
+
 
 # ==== 既存エンドポイント ====
 @app.get("/")
