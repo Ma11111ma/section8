@@ -2,6 +2,7 @@
 from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
+from routers import recipes
 
 #CORS用のミドルウェア
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,6 +16,9 @@ from dependencies import get_current_user
 
 # ==== FastAPI アプリ作成 ====
 app = FastAPI()
+
+# レシピルーター
+app.include_router(recipes.router)
 
 # --- ↓ CORSミドルウェアの設定を追加 ---
 origins = [
