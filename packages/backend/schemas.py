@@ -1,4 +1,5 @@
 # packages/backend/schemas.py
+# POSTで受け取るデータやレスポンスの型を定義するファイル
 
 from pydantic import BaseModel, EmailStr
 from datetime import datetime
@@ -7,7 +8,7 @@ from typing import List
 # --- Recipe Schemas ---
 class RecipeBase(BaseModel):
     title: str
-    ingredients: str
+    ingredients: List[str]
     instructions: str
 
     model_config = {"from_attributes": True}
@@ -21,7 +22,7 @@ class Recipe(RecipeBase):
     created_at: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 # --- User Schemas ---
 class UserBase(BaseModel):
@@ -38,4 +39,4 @@ class User(UserBase):
     recipes: List[Recipe] = [] # ユーザーが持つレシピのリスト
 
     class Config:
-        orm_mode = True
+        from_attributes = True

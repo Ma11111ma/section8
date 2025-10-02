@@ -6,6 +6,7 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 from dotenv import load_dotenv
 
+
 # .envファイルから環境変数を読み込む
 load_dotenv()
 
@@ -15,6 +16,7 @@ if not SQLALCHEMY_DATABASE_URL:
 
 # 1回だけ engine を作成
 engine = create_engine(SQLALCHEMY_DATABASE_URL)
+
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
