@@ -7,7 +7,9 @@
     "dev": "nuxi dev",
     "generate": "nuxi generate",
     "preview": "nuxi preview",
-    "postinstall": "nuxi prepare"
+    "postinstall": "nuxi prepare",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
     "@pinia-plugin-persistedstate/nuxt": "^1.2.1",
@@ -19,6 +21,9 @@
   },
   "devDependencies": {
     "@nuxtjs/tailwindcss": "^6.12.0",
-    "@types/node": "^24.6.2"
+    "@types/node": "^24.6.2",
+    "@vue/test-utils": "^2.4.6",
+    "jsdom": "^27.0.0",
+    "vitest": "^3.2.4"
   }
 }
