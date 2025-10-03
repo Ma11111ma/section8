@@ -8,7 +8,7 @@ from typing import List
 # --- Recipe Schemas ---
 class Ingredient(BaseModel):
     name: str
-    amount: str
+    amount: float
     unit: str
 
 # --- Recipe Schemas ---

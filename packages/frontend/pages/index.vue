@@ -52,7 +52,7 @@ async function handleSave(r: Recipe) {
       method: "POST",
       body: {
         title: r.title,
-        ingredients: r.ingredients.map((i) => `${i.name} ${i.amount}${i.unit}`), // 文字列の配列に変換
+        ingredients: r.ingredients,
         instructions: r.steps.join("\n"), // 1つの文字列に変換
       },
     });
@@ -66,8 +66,6 @@ async function handleSave(r: Recipe) {
 
 <template>
   <div>
-    <AppHeader />
-
     <main class="min-h-screen bg-gray-50">
       <div
         class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 space-y-10"
