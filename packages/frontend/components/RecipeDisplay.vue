@@ -47,6 +47,7 @@ async function onSave() {
       </div>
 
       <button
+        type="button"
         class="px-3 py-2 rounded bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
         :disabled="isSaving"
         @click="onSave"
@@ -58,11 +59,14 @@ async function onSave() {
     <!-- 材料 -->
     <section>
       <h3 class="text-lg font-semibold mb-2">材料</h3>
-      <ul class="list-disc list-inside space-y-1">
+      <!-- 読みやすく：先頭ドットを外に出す・行間を少し広げる -->
+      <ul class="list-disc pl-6 space-y-1 leading-relaxed">
         <li v-for="(ing, i) in props.recipe.ingredients" :key="i">
           {{ ing.name }}
           <template v-if="ing.amount !== undefined || ing.unit">
+
             ：{{ ing.amount ?? "" }}{{ ing.unit ?? "" }}
+
           </template>
         </li>
       </ul>
@@ -71,10 +75,19 @@ async function onSave() {
     <!-- 作り方 -->
     <section>
       <h3 class="text-lg font-semibold mb-2">作り方</h3>
-      <ol class="list-decimal list-inside space-y-1">
-        <li v-for="(step, i) in props.recipe.steps" :key="i">{{ step }}</li>
+      <!-- 改行を反映：whitespace-pre-wrap を li に付与 -->
+      <!-- 読みやすく：番号インデント・行間・余白 -->
+      <ol class="list-decimal pl-6 space-y-2 leading-relaxed">
+        <li
+         v-for="(step, i) in props.recipe.steps"
+         :key="i"
+         class="whitespace-pre-wrap"
+        >
+         {{ step }}
+        </li>
       </ol>
     </section>
+
 
     <!-- 栄養情報（あれば） -->
     <section v-if="props.recipe.nutrition" class="text-sm text-gray-700">
