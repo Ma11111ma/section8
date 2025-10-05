@@ -1,3 +1,13 @@
+<script setup lang="ts">
+import type { Recipe } from "~/types/recipe";
+
+defineProps<{
+  recipe: Recipe;
+}>();
+
+defineEmits(["save"]);
+</script>
+
 <template>
   <div
     class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg"
@@ -119,13 +129,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import type { Recipe } from "~/types/recipe";
-
-defineProps<{
-  recipe: Recipe;
-}>();
-
-defineEmits(["save"]);
-</script>

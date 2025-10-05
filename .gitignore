@@ -30,5 +30,32 @@ logs
 
 # Python specific
 venv/
+.venv/
+**/venv
+**/.venv.*
 __pycache__/
 *.pyc
+
+# Pytest
+.pytest_cache/
+htmlcov/
+
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Nuxt / Vite
+.nuxt/
+.output/
+dist/
+.DS_Store
+
+# Vitest
+coverage/
+
+# IDE
+.vscode/

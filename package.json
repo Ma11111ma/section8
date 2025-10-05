@@ -4,7 +4,6 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev:frontend": "pnpm --filter nuxt-app dev",
     "dev:backend": "cd packages/backend && source venv/bin/activate && python3 -m uvicorn main:app --reload"
   },
@@ -14,6 +13,12 @@
   "packageManager": "pnpm@10.15.0",
   "devDependencies": {
     "@nuxtjs/tailwindcss": "^6.14.0",
-    "@types/node": "^24.6.2"
+    "@playwright/test": "^1.55.1",
+    "@types/node": "^24.6.2",
+    "eslint": "^9.36.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-vue": "^10.5.0",
+    "prettier": "^3.6.2"
   }
 }
