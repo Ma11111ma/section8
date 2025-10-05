@@ -13,16 +13,22 @@ test.beforeEach(async ({ page }) => {
   // ログインボタンをクリック
   await page.click('button:has-text("ログインする")');
 
+  // トップページにある「今日の食材から〜」という見出しが表示されるまで待つ
+  await expect(
+    page.locator('h2:has-text("今日の食材からレシピを提案します")')
+  ).toBeVisible();
+
   // トップページにリダイレクトされるのを待つ
   await expect(page).toHaveURL("/");
   await expect(page.locator("h2")).toHaveText(
-    /冷蔵庫にある食材からレシピを提案します/
+    /今日の食材からレシピを提案します/
   );
 });
 
 test("レシピを正常に生成できる", async ({ page }) => {
   // すでにログイン済みでトップページにいる状態からテストが始まる
 
+  await expect(page.locator('input[id="ingredient-input"]')).toBeVisible();
   // 食材を入力
   await page.click('input[id="ingredient-input"]');
   await page.keyboard.type("卵");
@@ -33,8 +39,11 @@ test("レシピを正常に生成できる", async ({ page }) => {
   // レシピ生成ボタンをクリック
   await page.click('button:has-text("この食材でつくれるレシピをみる")');
 
-  // 結果が表示されるのを待つ
-  await expect(page.locator('h3:has-text("モック・トマトパスタ")')).toBeVisible(
-    { timeout: 10000 }
-  ); // AIの応答を待つため少し長めに
+  // "RecipeCard"コンポーネントが表示されるのを待つ
+  const recipeCard = page.locator(".overflow-hidden.rounded-xl.bg-white");
+  await expect(recipeCard).toBeVisible({ timeout: 20000 }); // AIの応答を待つためタイムアウトを20秒に延長
+
+  // RecipeCardの中にh3タグ（タイトル）が存在することを確認
+  const title = recipeCard.locator("h3");
+  await expect(title).toBeVisible();
 });

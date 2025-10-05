@@ -1,3 +1,15 @@
+<script setup lang="ts">
+import { useAuthStore } from "~/stores/auth";
+const authStore = useAuthStore();
+const router = useRouter();
+
+const handleLogout = () => {
+  authStore.logout();
+  alert("ログアウトしました。");
+  router.push("/login");
+};
+</script>
+
 <template>
   <header class="bg-white shadow-sm">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -38,15 +50,3 @@
     </div>
   </header>
 </template>
-
-<script setup lang="ts">
-import { useAuthStore } from "~/stores/auth";
-const authStore = useAuthStore();
-const router = useRouter();
-
-const handleLogout = () => {
-  authStore.logout();
-  alert("ログアウトしました。");
-  router.push("/login");
-};
-</script>
